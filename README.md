@@ -1,5 +1,7 @@
 # Policy Compliance Assistant
 
+Built a Spring Boot backend system to evaluate user input against configurable compliance rules stored in PostgreSQL. Implemented rule-based detection using regex and keyword matching for identifying policy violations. Designed a hybrid decision engine combining rule-based logic with AI-based semantic analysis. Developed severity-based risk scoring (LOW, MEDIUM, HIGH) to quantify compliance risk. Ensured consistent API output using normalization and deduplication strategies. Followed clean architecture (controller-service-repository) and stateless service design.
+
 Features:
 1. Rule-based compliance engine using pattern matching and regex
 2. AI-based semantic analysis (simulated)
