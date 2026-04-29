@@ -16,4 +16,9 @@ public class CheckPolicyResponse {
     private boolean allowed;
     private List<String> violations;
     private List<String> violationReasons;
+
+    private String aiAnalysis;
+    private int riskScore;
+
+    private List<String> severities;
 }

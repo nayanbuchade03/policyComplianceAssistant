@@ -15,24 +15,28 @@ public class PolicyRule {
     private Long id;
 
     @Column(nullable = false)
-    private String type; // e.g., "ALLOWED", "BLOCKED"
+    private String type;
 
     @Column(nullable = false)
-    private String category; // e.g., "LANGUAGE", "PERSONAL_DATA"
+    private String category;
 
     @Column(nullable = false)
-    private String pattern; // regex or keyword, e.g., "password"
+    private String pattern;
 
     @Column(length = 500)
     private String description;
 
+    @Column(nullable = false)
+    private String severity;
+
     public PolicyRule() {
     }
 
-    public PolicyRule(String type, String category, String pattern, String description) {
+    public PolicyRule(String type, String category, String pattern, String description, String severity) {
         this.type = type;
         this.category = category;
         this.pattern = pattern;
         this.description = description;
+        this.severity=severity;
     }
 }
