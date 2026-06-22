@@ -1,29 +1,136 @@
-# Policy Compliance Assistant
+#  Policy Compliance Assistant
 
-Built a Spring Boot backend system to evaluate user input against configurable compliance rules stored in PostgreSQL. Implemented rule-based detection using regex and keyword matching for identifying policy violations. Designed a hybrid decision engine combining rule-based logic with AI-based semantic analysis. Developed severity-based risk scoring (LOW, MEDIUM, HIGH) to quantify compliance risk. Ensured consistent API output using normalization and deduplication strategies. Followed clean architecture (controller-service-repository) and stateless service design.
+An AI-powered Spring Boot application that acts as an intelligent HR and IT Policy Compliance Agent. The system leverages **Spring AI** and **Groq (Llama 3)** to interpret natural language queries, autonomously trigger backend Java tools through **Function Calling**, query a **PostgreSQL** database, and return formatted, context-aware responses.
 
-Features:
-1. Rule-based compliance engine using pattern matching and regex
-2. AI-based semantic analysis (simulated)
-3. Hybrid decision system combining deterministic rules and AI insights
-4. Severity-based risk scoring: LOW, MEDIUM, HIGH
-5. Normalized and deduplicated violation handling
-6. REST API for real-time compliance checking
+---
 
-Tech Stack:
-1. Java 21
-2. Spring Boot
-3. Spring Data JPA
-4. PostgreSQL
-5. Lombok
-6. Jackson
+##  Features
 
-Architecture:
-Controller → Service → Repository → Database
+###  Agentic AI Function Calling
 
-POST http://localhost:8081/api/policy/check
+The AI independently decides when to invoke backend functions to fetch real-time employee compliance data from the database.
 
-Request Body
-{
-  "text": "My password is 123456"
-}
+###  Spring AI & Groq Integration
+
+Fast and efficient natural language processing powered by Groq's **Llama 3.1 8B Instant** model.
+
+###  PostgreSQL & Spring Data JPA
+
+Persistent and structured storage of employee compliance records with seamless database access through Spring Data JPA.
+
+---
+
+##  Tech Stack
+
+* Java 21
+* Spring Boot 3
+* Spring AI
+* Groq API
+* PostgreSQL
+* Spring Data JPA
+* Maven
+
+---
+
+## Prerequisites
+
+Before running the application, ensure the following are installed:
+
+* Java 21 or higher
+* Maven (or use the included Maven Wrapper)
+* PostgreSQL
+* Groq API Key
+
+You can generate a free API key from:
+
+https://console.groq.com
+
+---
+
+##  Local Setup & Configuration
+
+### 1. Database Setup
+
+Start PostgreSQL and create the database:
+
+`
+CREATE DATABASE policy_compliance;
+`
+
+### 2. Build the Project
+
+Download dependencies and compile the project:
+
+`
+./mvnw clean install
+`
+
+---
+
+## Running the Application
+
+### Using IntelliJ IDEA
+
+Run the main class:
+
+
+PolicyComplianceAssistantApplication
+
+For Windows:
+
+`
+mvnw.cmd spring-boot:run
+`
+
+The application will start on:
+
+`
+http://localhost:8081
+`
+
+---
+
+## Testing the AI Agent
+
+### Insert Sample Employee Records
+
+Run the following SQL statements:
+
+`
+INSERT INTO employees (name, department, compliance_status)
+VALUES ('anyName', 'IT', 'NON_COMPLIANT');
+`
+
+`
+INSERT INTO employees (name, department, compliance_status)
+VALUES ('anotherName', 'HR', 'COMPLIANT');
+`
+
+---
+
+### Query the AI Agent
+
+Open the following URL in your browser:
+
+`
+http://localhost:8081/api/ai/audit?message=Are there any employees in the IT department who are non-compliant?
+`
+
+### Example Response
+
+`
+Yes. xyz from the IT department is currently marked as NON_COMPLIANT.
+`
+
+---
+
+## How It Works
+
+1. User submits a natural language query.
+2. Spring AI sends the request to Groq's model.
+3. The model determines whether backend data is required.
+4. If needed, the AI triggers Java functions via Function Calling.
+5. The application retrieves relevant employee records from PostgreSQL.
+6. The AI generates a context-aware response using the retrieved data.
+
+---
